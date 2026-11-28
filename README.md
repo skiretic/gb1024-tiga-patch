@@ -7,18 +7,19 @@ Utilities Release 1.20.
 Without it the Windows 3.1 drivers refuse to start, because Release 1.20
 reports TIGA version 2.01.03 and they want 2.05. With it:
 
-| Board    | Driver                                        | Result |
-|----------|-----------------------------------------------|--------|
-| GB1024   | Microsoft TIGA.DRV, 1024x768, 256 colors      | works  |
-| GB1024   | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
-| GB1024+2 | Microsoft TIGA.DRV, 1024x768, 256 colors      | works  |
-| GB1024+2 | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
-| GB1024+2 | Hercules TIGA16.DRV, 640x480, 32,768 colors   | works in 2 of 5 runs, see README.TXT |
+| Windows   | Board    | Driver                                      | Result |
+|-----------|----------|---------------------------------------------|--------|
+| 3.1, 3.11 | GB1024   | Microsoft TIGA.DRV, 1024x768, 256 colors    | works  |
+| 3.1, 3.11 | GB1024   | Hercules TIGA.DRV, 1024x768, 256 colors     | works  |
+| 3.1, 3.11 | GB1024+2 | Microsoft TIGA.DRV, 1024x768, 256 colors    | works  |
+| 3.1, 3.11 | GB1024+2 | Hercules TIGA.DRV, 1024x768, 256 colors     | works  |
+| 3.1, 3.11 | GB1024+2 | Hercules TIGA16.DRV, 640x480, 32,768 colors | works  |
+| WfW 3.11  | GB1024   | Microsoft and Hercules TIGA.DRV             | works  |
 
 Windows 3.0 (Hercules TIGA48), CHKTIGA, TEST, AutoCAD R10/R11/R12 with
 HGSADI and 3D Studio 1.0 behave the same as with Release 1.20.
 
-**Tested only in the 86Box emulator, never on real hardware.** Not Hercules
+**Tested only in the 86Box emulator (skiretic/old9 build fa49dfe75 or later), never on real hardware.** Not Hercules
 or Texas Instruments software; no warranty.
 
 ## Contents

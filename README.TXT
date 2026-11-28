@@ -13,8 +13,10 @@ This is UNOFFICIAL. It is not Hercules software and not Texas Instruments
 software, and neither company has anything to do with it. Use it at your
 own risk. It comes with NO WARRANTY.
 
-It has been tested ONLY in the 86Box emulator (skiretic/old9, build 860914e4e
-or later), NOT on real hardware.
+It has been tested ONLY in the 86Box emulator (skiretic/old9, build fa49dfe75
+or later), NOT on real hardware. Older builds stop the board's video timing
+when the VGA takes the screen on a GB1024+2, which can leave the screen black
+when you leave a DOS prompt.
 
 Two packages exist:
 
@@ -162,18 +164,31 @@ The "Small fonts" entries were not tested.
 
 TESTED (86Box only)
 
-Every Windows 3.1 run went through: start Windows, Program Manager,
+Every Windows run went through: start Windows, Program Manager,
 Paintbrush, Control Panel Color, a full-screen MS-DOS prompt with DIR, an
 Alt+Tab round trip to Windows and back, EXIT, Exit Windows, DIR at DOS.
+TIGA.CFG on the GB1024+2: TIGA16.DRV and the Windows 3.1 256-color runs
+used the TIGA.CFG that STATION writes for the memory option; the Windows
+3.11 256-color runs used the GB1024 (1 MB) TIGA.CFG. Bit 13 was set in all.
 
-  Board       Driver                               Result
-  ---------   ----------------------------------   ------
-  GB1024      Microsoft TIGA.DRV, 256 colors       PASS
-  GB1024      Hercules TIGA.DRV, 256 colors        PASS
-  GB1024+2    Microsoft TIGA.DRV, 256 colors       PASS
-  GB1024+2    Hercules TIGA.DRV, 256 colors        PASS
-  GB1024+2    Hercules TIGA16.DRV, 32,768 colors   PASS 2 of 5 runs,
-                                                   see KNOWN LIMITS
+  Windows   Board      Driver                               Result
+  -------   --------   ----------------------------------   ------
+  3.1       GB1024     Microsoft TIGA.DRV, 256 colors       PASS
+  3.1       GB1024     Hercules TIGA.DRV, 256 colors        PASS
+  3.1       GB1024+2   Microsoft TIGA.DRV, 256 colors       PASS
+  3.1       GB1024+2   Hercules TIGA.DRV, 256 colors        PASS
+  3.1       GB1024+2   Hercules TIGA16.DRV, 32,768 colors   PASS (12 of 12)
+  3.11      GB1024     Microsoft TIGA.DRV, 256 colors       PASS
+  3.11      GB1024     Hercules TIGA.DRV, 256 colors        PASS
+  3.11      GB1024+2   Microsoft TIGA.DRV, 256 colors       PASS (10 of 10)
+  3.11      GB1024+2   Hercules TIGA.DRV, 256 colors        PASS
+  3.11      GB1024+2   Hercules TIGA16.DRV, 32,768 colors   PASS
+  WfW 3.11  GB1024     Microsoft TIGA.DRV, 256 colors       PASS
+  WfW 3.11  GB1024     Hercules TIGA.DRV, 256 colors        PASS
+
+Windows 3.11 ships the same Microsoft TIGA driver files as Windows 3.1.
+Windows for Workgroups 3.11 has no TIGA driver on its disks; the Microsoft
+driver files were copied from Windows 3.11.
 
 The patched runtime was also run with the DOS software that already
 worked with Release 1.20. Each gave the same screens as Release 1.20:
@@ -198,10 +213,9 @@ Release 1.20; the patch does not cause it.
 KNOWN LIMITS
 
 - Tested only in 86Box, never on a real GB1024.
-- The 32,768-color driver (TIGA16.DRV) passed 2 of 5 test runs. In the
-  other 3 the screen went black (640x400) after Alt+Tab or EXIT in a
-  full-screen DOS prompt and stayed black. The cause is being looked at.
-- Windows 3.11 was not tested.
+- On 86Box builds older than fa49dfe75, a GB1024+2 can leave the screen
+  black after Alt+Tab or EXIT in a full-screen DOS prompt (most often with
+  the 32,768-color driver). That was an emulator fault, not this patch.
 - Bulk transfers between the PC and the board go through the slow window
   at C700 instead of the fast one at A000, so they are slower. This affects
   every program that uses TIGA, also under DOS.
