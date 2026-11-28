@@ -1,0 +1,52 @@
+# GB1024 Win 3.1 TIGA patch (205t)
+
+Unofficial patch that lets the Windows 3.1 TIGA display drivers run on a
+Hercules Graphics Station Card GB1024 / GB1024+2 with the Hercules TIGA 2.0
+Utilities Release 1.20.
+
+Without it the Windows 3.1 drivers refuse to start, because Release 1.20
+reports TIGA version 2.01.03 and they want 2.05. With it:
+
+| Board    | Driver                                        | Result |
+|----------|-----------------------------------------------|--------|
+| GB1024   | Microsoft TIGA.DRV, 1024x768, 256 colors      | works  |
+| GB1024   | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
+| GB1024+2 | Microsoft TIGA.DRV, 1024x768, 256 colors      | works  |
+| GB1024+2 | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
+| GB1024+2 | Hercules TIGA16.DRV, 640x480, 32,768 colors   | works  |
+
+Windows 3.0 (Hercules TIGA48), CHKTIGA and AutoCAD with HGSADI behave the
+same as with Release 1.20.
+
+**Tested only in the 86Box emulator, never on real hardware.** Not Hercules
+or Texas Instruments software; no warranty.
+
+## Contents
+
+- `patcher/PATCH205.COM` - DOS program that patches your own Release 1.20
+  files in `C:\TIGA`, keeps backups, and undoes the patch with `/U`.
+- `patcher/PATCH205.ASM` - its source (nasm, GPL-2.0-or-later).
+- `patched/TIGACD.EXE`, `patched/TIGAGM.OUT` - the files already patched.
+- `README.TXT` - the full instructions: what is patched and why, install,
+  SYSTEM.INI settings, which Windows driver to pick, tested matrix, known
+  limits, uninstall.
+- `MD5SUMS`
+
+Both packages are also attached to the release as zips.
+
+## Quick start
+
+1. Copy `PATCH205.COM` into `C:\TIGA` and run `PATCH205` at the DOS prompt.
+2. Restart.
+3. Add `Herc=2` (GB1024) or `Herc=1` (GB1024+2) under `[tiga.drv]` in
+   `SYSTEM.INI`.
+4. In Windows Setup pick "TIGA (Large fonts)" or the Hercules driver.
+
+Read `README.TXT` before you start.
+
+## License
+
+PATCH205 is Copyright 2026 skiretic, GPL-2.0-or-later (see `LICENSE`).
+TIGACD.EXE and TIGAGM.OUT remain the work of their original authors (Texas
+Instruments, Hercules); this patch only changes them as described in
+`README.TXT`.
