@@ -13,10 +13,8 @@ This is UNOFFICIAL. It is not Hercules software and not Texas Instruments
 software, and neither company has anything to do with it. Use it at your
 own risk. It comes with NO WARRANTY.
 
-It has been tested ONLY in the 86Box emulator (skiretic/old9, build fa49dfe75
-or later), NOT on real hardware. Older builds stop the board's video timing
-when the VGA takes the screen on a GB1024+2, which can leave the screen black
-when you leave a DOS prompt.
+It has been tested ONLY in the 86Box emulator with its Hercules GB1024
+emulation, NOT on real hardware.
 
 Two packages exist:
 
@@ -213,9 +211,11 @@ Release 1.20; the patch does not cause it.
 KNOWN LIMITS
 
 - Tested only in 86Box, never on a real GB1024.
-- On 86Box builds older than fa49dfe75, a GB1024+2 can leave the screen
-  black after Alt+Tab or EXIT in a full-screen DOS prompt (most often with
-  the 32,768-color driver). That was an emulator fault, not this patch.
+- Early 86Box GB1024 builds stopped the board's video timing when the VGA
+  took the screen on a GB1024+2, which could leave the screen black after
+  Alt+Tab or EXIT in a full-screen DOS prompt (most often with the
+  32,768-color driver). That was an emulator fault, not this patch; use a
+  current build.
 - Bulk transfers between the PC and the board go through the slow window
   at C700 instead of the fast one at A000, so they are slower. This affects
   every program that uses TIGA, also under DOS.

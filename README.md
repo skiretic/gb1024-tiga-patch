@@ -19,7 +19,7 @@ reports TIGA version 2.01.03 and they want 2.05. With it:
 Windows 3.0 (Hercules TIGA48), CHKTIGA, TEST, AutoCAD R10/R11/R12 with
 HGSADI and 3D Studio 1.0 behave the same as with Release 1.20.
 
-**Tested only in the 86Box emulator (skiretic/old9 build fa49dfe75 or later), never on real hardware.** Not Hercules
+**Tested only in the 86Box emulator (Hercules GB1024 emulation), never on real hardware.** Not Hercules
 or Texas Instruments software; no warranty.
 
 ## Contents
