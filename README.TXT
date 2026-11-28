@@ -172,7 +172,8 @@ Alt+Tab round trip to Windows and back, EXIT, Exit Windows, DIR at DOS.
   GB1024      Hercules TIGA.DRV, 256 colors        PASS
   GB1024+2    Microsoft TIGA.DRV, 256 colors       PASS
   GB1024+2    Hercules TIGA.DRV, 256 colors        PASS
-  GB1024+2    Hercules TIGA16.DRV, 32,768 colors   PASS
+  GB1024+2    Hercules TIGA16.DRV, 32,768 colors   PASS 2 of 5 runs,
+                                                   see KNOWN LIMITS
 
 The patched runtime was also run with the DOS software that already
 worked with Release 1.20. Each gave the same screens as Release 1.20:
@@ -183,6 +184,12 @@ worked with Release 1.20. Each gave the same screens as Release 1.20:
   GB1024, GB1024+2   CHKTIGA ("TIGA is installed correctly")       unchanged
   GB1024+2           AutoCAD Release 11 386 with HGSADI            unchanged
   GB1024+2           AutoCAD Release 10 real mode with HGSADI.EXE  unchanged
+  GB1024+2           AutoCAD Release 12 with HGSADI (ACAD -priv)  unchanged
+  GB1024+2           3D Studio 1.0 with HGS3DS (renders,
+                     Keyframer)                                   unchanged
+  GB1024+2           TEST option 3 (all modes)                    unchanged
+
+VERSIONS reports TIGACD 2.05 after the patch.
 
 In 86Box the full-screen DOS text looks dim. It looks the same with
 Release 1.20; the patch does not cause it.
@@ -191,8 +198,10 @@ Release 1.20; the patch does not cause it.
 KNOWN LIMITS
 
 - Tested only in 86Box, never on a real GB1024.
-- Not tested: 3D Studio, AutoCAD Release 12, the TIGA TEST program and
-  VERSIONS. Windows 3.11 was not tested.
+- The 32,768-color driver (TIGA16.DRV) passed 2 of 5 test runs. In the
+  other 3 the screen went black (640x400) after Alt+Tab or EXIT in a
+  full-screen DOS prompt and stayed black. The cause is being looked at.
+- Windows 3.11 was not tested.
 - Bulk transfers between the PC and the board go through the slow window
   at C700 instead of the fast one at A000, so they are slower. This affects
   every program that uses TIGA, also under DOS.

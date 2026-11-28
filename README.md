@@ -13,10 +13,10 @@ reports TIGA version 2.01.03 and they want 2.05. With it:
 | GB1024   | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
 | GB1024+2 | Microsoft TIGA.DRV, 1024x768, 256 colors      | works  |
 | GB1024+2 | Hercules TIGA.DRV, 1024x768, 256 colors       | works  |
-| GB1024+2 | Hercules TIGA16.DRV, 640x480, 32,768 colors   | works  |
+| GB1024+2 | Hercules TIGA16.DRV, 640x480, 32,768 colors   | works in 2 of 5 runs, see README.TXT |
 
-Windows 3.0 (Hercules TIGA48), CHKTIGA and AutoCAD with HGSADI behave the
-same as with Release 1.20.
+Windows 3.0 (Hercules TIGA48), CHKTIGA, TEST, AutoCAD R10/R11/R12 with
+HGSADI and 3D Studio 1.0 behave the same as with Release 1.20.
 
 **Tested only in the 86Box emulator, never on real hardware.** Not Hercules
 or Texas Instruments software; no warranty.
